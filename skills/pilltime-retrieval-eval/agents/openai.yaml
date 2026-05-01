@@ -1,0 +1,3 @@
+interface:
+  display_name: "PillTime Retrieval Eval"
+  short_description: "Score retrieval quality and analyze failures for QA"

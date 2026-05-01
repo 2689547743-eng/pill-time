@@ -1,0 +1,129 @@
+{
+  "version": "v1",
+  "status": "draft",
+  "title": "Example Medication Lists for Pouchability Review",
+  "summary": "Synthetic or fully anonymised example medication lists that demonstrate clearly suitable, borderline, and clearly unsuitable pouchability outcomes.",
+  "last_updated": "2026-04-03T00:00:00Z",
+  "examples": [
+    {
+      "example_id": "list_001",
+      "label": "Clearly suitable list A",
+      "classification": "Suitable",
+      "patient_profile": "Synthetic adult repeat-prescription profile",
+      "anonymisation_note": "Synthetic list built from generic medication names for local product demonstration.",
+      "medications": [
+        "amoxicillin 500mg capsules generic",
+        "cetirizine tablets generic",
+        "paracetamol 500mg tablets generic"
+      ],
+      "expected_result": "Suitable",
+      "why": "None of these medicines match the current blacklist snapshot, so the rule engine should return Suitable.",
+      "rule_refs": [],
+      "source_refs": [
+        "eval/eval_set_v1.jsonl: edge_054",
+        "eval/eval_set_v1.jsonl: edge_055"
+      ]
+    },
+    {
+      "example_id": "list_002",
+      "label": "Clearly suitable list B",
+      "classification": "Suitable",
+      "patient_profile": "Synthetic multi-medicine maintenance profile",
+      "anonymisation_note": "Synthetic list built for suitability demonstration only.",
+      "medications": [
+        "cetirizine tablets generic",
+        "loratadine tablets generic",
+        "amoxicillin 500mg capsules generic"
+      ],
+      "expected_result": "Suitable",
+      "why": "The current deterministic rule set produces no blacklist match for this list, so it remains Suitable.",
+      "rule_refs": [],
+      "source_refs": [
+        "eval/eval_set_v1.jsonl: edge_054",
+        "eval/eval_set_v1.jsonl: edge_055"
+      ]
+    },
+    {
+      "example_id": "list_003",
+      "label": "Borderline list A",
+      "classification": "Requires Review",
+      "patient_profile": "Synthetic adult profile with a moisture-sensitive item",
+      "anonymisation_note": "Synthetic list combining generic items with one review-triggering branded item.",
+      "medications": [
+        "cetirizine tablets generic",
+        "A1 Cal-E tablets (TriOn Pharma Ltd)",
+        "paracetamol 500mg tablets generic"
+      ],
+      "expected_result": "Requires Review",
+      "why": "The list includes an MCA Stability Blacklist item that should not be auto-cleared for pouching.",
+      "rule_refs": [
+        "blr_00002"
+      ],
+      "source_refs": [
+        "data/processed/blacklist_rules_v20260307.jsonl: blr_00002"
+      ]
+    },
+    {
+      "example_id": "list_004",
+      "label": "Borderline list B",
+      "classification": "Requires Review",
+      "patient_profile": "Synthetic profile containing one review-level manufacturer-specific medicine",
+      "anonymisation_note": "Synthetic list used to demonstrate a mixed suitable plus review outcome.",
+      "medications": [
+        "amoxicillin 500mg capsules generic",
+        "Aactizinc 125mg effervescent tablets (TriOn Pharma Ltd)",
+        "cetirizine tablets generic"
+      ],
+      "expected_result": "Requires Review",
+      "why": "A manufacturer-specific review rule is matched, so the overall list becomes Requires Review.",
+      "rule_refs": [
+        "blr_00027"
+      ],
+      "source_refs": [
+        "eval/eval_set_v1.jsonl: edge_060",
+        "data/processed/blacklist_rules_v20260307.jsonl: blr_00027"
+      ]
+    },
+    {
+      "example_id": "list_005",
+      "label": "Clearly unsuitable list A",
+      "classification": "Not Suitable",
+      "patient_profile": "Synthetic profile containing a formulation-incompatible pouching item",
+      "anonymisation_note": "Synthetic list used to demonstrate a definite not-suitable outcome.",
+      "medications": [
+        "cetirizine tablets generic",
+        "A1-Cal D3 500mg/400unit chewable tablets",
+        "paracetamol 500mg tablets generic"
+      ],
+      "expected_result": "Not Suitable",
+      "why": "The chewable tablet matches a BNF formulation incompatibility rule, so the list should be treated as Not Suitable overall.",
+      "rule_refs": [
+        "blr_00006"
+      ],
+      "source_refs": [
+        "eval/eval_set_v1.jsonl: edge_051",
+        "data/processed/blacklist_rules_v20260307.jsonl: blr_00006"
+      ]
+    },
+    {
+      "example_id": "list_006",
+      "label": "Clearly unsuitable list B",
+      "classification": "Not Suitable",
+      "patient_profile": "Synthetic profile containing a BNF cytotoxic exclusion",
+      "anonymisation_note": "Synthetic list used to demonstrate a strong exclusion case.",
+      "medications": [
+        "amoxicillin 500mg capsules generic",
+        "Abemaciclib 100mg tablets",
+        "cetirizine tablets generic"
+      ],
+      "expected_result": "Not Suitable",
+      "why": "The list contains a cytotoxic medicine that is explicitly blacklisted as Not Suitable for pouching.",
+      "rule_refs": [
+        "blr_00037"
+      ],
+      "source_refs": [
+        "data/processed/blacklist_rules_v20260307.jsonl: blr_00037"
+      ]
+    }
+  ]
+}

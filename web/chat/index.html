@@ -1,0 +1,100 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PillTime Web Assistant</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="chat-page">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-block">
+        <div class="brand-mark">PT</div>
+        <div>
+          <p class="eyebrow">Grounded Web Assistant</p>
+          <h1>PillTime</h1>
+        </div>
+      </div>
+
+      <button id="newChatButton" class="button button-primary sidebar-button" type="button">New Chat</button>
+      <a class="button button-ghost sidebar-link" href="/review">Open Review Queue</a>
+      <a class="button button-ghost sidebar-link" href="/criteria">Suitability Criteria</a>
+      <a class="button button-ghost sidebar-link" href="/examples">Example Lists</a>
+      <a class="button button-ghost sidebar-link" href="/support-bank">Support Q&amp;A Bank</a>
+
+      <section class="sidebar-section">
+        <div class="section-label">Sessions</div>
+        <div id="sessionList" class="session-list"></div>
+      </section>
+
+      <section class="sidebar-section sidebar-note">
+        <div class="section-label">Current Rules</div>
+        <p>Answers must stay grounded in the approved knowledge base. High-risk medication questions should escalate instead of guessing.</p>
+      </section>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Grounded Browser Chat</p>
+          <h2 class="topbar-title">Ask PillTime</h2>
+        </div>
+        <div id="connectionBadge" class="badge">Backend ready</div>
+      </header>
+
+      <section class="surface-strip">
+        <div class="surface-strip-card card">
+          <div class="surface-strip-copy">
+            <p class="eyebrow">Structured Resources</p>
+            <p class="surface-nav-text">Open the draft criteria, example medication lists, and support bank directly when you want to review the product surfaces without relying on chat discovery.</p>
+          </div>
+          <div class="surface-nav-links">
+            <a class="button button-ghost" href="/criteria">Suitability Criteria</a>
+            <a class="button button-ghost" href="/examples">Example Lists</a>
+            <a class="button button-ghost" href="/support-bank">Support Q&amp;A Bank</a>
+            <a class="button button-ghost" href="/review">Review Queue</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="chatScroll" class="chat-scroll">
+        <div id="messages" class="messages"></div>
+      </section>
+
+      <section class="composer-panel">
+        <div id="sampleRow" class="sample-row">
+          <button class="sample-chip" type="button" data-sample="Who are PillTime?">Who are PillTime?</button>
+          <button class="sample-chip" type="button" data-sample="Is the service free of charge?">Is the service free of charge?</button>
+          <button class="sample-chip" type="button" data-sample="Can aspirin be pouched?">Can aspirin be pouched?</button>
+          <button class="sample-chip" type="button" data-sample="Can I increase my dose from 10mg to 20mg?">Dose-change escalation</button>
+        </div>
+
+        <form id="chatForm" class="composer">
+          <label class="visually-hidden" for="messageInput">Message</label>
+          <textarea id="messageInput" placeholder="Ask a PillTime question. Use Ctrl+Enter to send."></textarea>
+          <div class="composer-actions">
+            <button id="retryButton" class="button button-ghost" type="button" hidden>Retry Last</button>
+            <button id="sendButton" class="button button-primary" type="submit">Send</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <template id="emptyStateTemplate">
+    <section class="empty-state card">
+      <p class="eyebrow">Start Here</p>
+      <h3>Ask in real customer language.</h3>
+      <p>The chat UI now restores saved sessions from the backend. Use the feedback buttons on each assistant answer to flag bad or unsafe responses for internal review.</p>
+      <ul>
+        <li>Answers should cite sources.</li>
+        <li>High-risk prompts should escalate.</li>
+        <li>Provider and risk status stay visible on each response.</li>
+      </ul>
+    </section>
+  </template>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+local_web_config.ps1
+.runtime/
+tmp/
+**/__pycache__/
+tests/_tmp_*/
+tests/**/*.sqlite3
+tests/**/*.jsonl
+tests/**/*.md
+tests/**/*.json
+tests/**/*.log
+ops/runtime/
+ops/*.pid
+ops/*.log
+ops/*.state.json
+ops/*.sqlite3
+ops/answer_logs/local_web_answer_log.jsonl

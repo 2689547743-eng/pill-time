@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PillTime Example Medication Lists</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="review-page">
+  <div class="review-shell">
+    <header class="review-header card">
+      <div>
+        <p class="eyebrow">Stage 2 Example Pack</p>
+        <h1>Example Medication Lists</h1>
+        <p class="review-copy">This page shows synthetic or fully anonymised medication lists covering clearly suitable, borderline, and clearly unsuitable pouchability cases.</p>
+      </div>
+      <div class="review-actions">
+        <a class="button button-ghost" href="/">Back To Chat</a>
+        <button id="refreshExamplesButton" class="button button-primary" type="button">Refresh</button>
+      </div>
+    </header>
+
+    <section class="surface-nav card" aria-label="Structured product resources">
+      <div class="surface-nav-copy">
+        <p class="eyebrow">Structured Resources</p>
+        <p class="surface-nav-text">Use these linked surfaces to compare the rule definitions, browse example lists, review support wording, and inspect flagged cases.</p>
+      </div>
+      <div class="surface-nav-links">
+        <a class="button button-ghost" href="/criteria">Suitability Criteria</a>
+        <a class="button button-ghost is-current" href="/examples" aria-current="page">Example Lists</a>
+        <a class="button button-ghost" href="/support-bank">Support Q&amp;A Bank</a>
+        <a class="button button-ghost" href="/review">Review Queue</a>
+      </div>
+    </section>
+
+    <section class="review-metrics">
+      <div class="metric-card card">
+        <span class="metric-label">Example Status</span>
+        <strong id="examplesStatus">-</strong>
+      </div>
+      <div class="metric-card card">
+        <span class="metric-label">Total Lists</span>
+        <strong id="examplesTotal">0</strong>
+      </div>
+      <div class="metric-card card">
+        <span class="metric-label">Visible Lists</span>
+        <strong id="examplesVisible">0</strong>
+      </div>
+    </section>
+
+    <section class="card criteria-card">
+      <div class="examples-filter-row">
+        <button class="button button-ghost examples-filter is-active" type="button" data-filter="all">All</button>
+        <button class="button button-ghost examples-filter" type="button" data-filter="Suitable">Suitable</button>
+        <button class="button button-ghost examples-filter" type="button" data-filter="Requires Review">Requires Review</button>
+        <button class="button button-ghost examples-filter" type="button" data-filter="Not Suitable">Not Suitable</button>
+      </div>
+      <p id="examplesSummary" class="criteria-copy"></p>
+    </section>
+
+    <section id="examplesList" class="review-list"></section>
+  </div>
+
+  <script src="/examples.js" defer></script>
+</body>
+</html>

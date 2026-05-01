@@ -1,0 +1,3 @@
+interface:
+  display_name: "PillTime KB Normalizer"
+  short_description: "Normalize and merge PillTime knowledge JSON into canonical JSONL"

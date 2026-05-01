@@ -1,0 +1,3 @@
+interface:
+  display_name: "PillTime Safety Policy"
+  short_description: "Generate evidence-based answers with refusal and escalation rules"

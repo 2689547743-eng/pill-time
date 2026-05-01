@@ -1,0 +1,56 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PillTime Review Queue</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="review-page">
+  <div class="review-shell">
+    <header class="review-header card">
+      <div>
+        <p class="eyebrow">Week 5 Internal Ops</p>
+        <h1>Review Queue</h1>
+        <p class="review-copy">This page surfaces risky answers, escalations, and negative user feedback from the live chat product state.</p>
+      </div>
+      <div class="review-actions">
+        <a class="button button-ghost" href="/">Back To Chat</a>
+        <button id="refreshReviewButton" class="button button-primary" type="button">Refresh</button>
+      </div>
+    </header>
+
+    <section class="surface-nav card" aria-label="Structured product resources">
+      <div class="surface-nav-copy">
+        <p class="eyebrow">Structured Resources</p>
+        <p class="surface-nav-text">Use the linked surfaces below to move from flagged cases back to the draft criteria, example medication lists, or the support bank without losing context.</p>
+      </div>
+      <div class="surface-nav-links">
+        <a class="button button-ghost" href="/criteria">Suitability Criteria</a>
+        <a class="button button-ghost" href="/examples">Example Lists</a>
+        <a class="button button-ghost" href="/support-bank">Support Q&amp;A Bank</a>
+        <a class="button button-ghost is-current" href="/review" aria-current="page">Review Queue</a>
+      </div>
+    </section>
+
+    <section class="review-metrics">
+      <div class="metric-card card">
+        <span class="metric-label">Open Review Items</span>
+        <strong id="metricTotal">0</strong>
+      </div>
+      <div class="metric-card card">
+        <span class="metric-label">P0 Items</span>
+        <strong id="metricP0">0</strong>
+      </div>
+      <div class="metric-card card">
+        <span class="metric-label">Feedback Cases</span>
+        <strong id="metricFeedback">0</strong>
+      </div>
+    </section>
+
+    <section id="reviewList" class="review-list"></section>
+  </div>
+
+  <script src="/review.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+interface:
+  display_name: "PillTime Freshness Audit"
+  short_description: "Audit stale and unverified knowledge entries"

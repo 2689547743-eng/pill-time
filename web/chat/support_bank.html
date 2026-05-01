@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PillTime Support Q&amp;A Bank</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="review-page">
+  <div class="review-shell">
+    <header class="review-header card">
+      <div>
+        <p class="eyebrow">Stage 3 Support Surface</p>
+        <h1>Support Q&amp;A Bank</h1>
+        <p class="review-copy">This page lists common customer support queries, standard responses, source links, and escalation triggers so the support layer can be reviewed directly without relying on chat discovery.</p>
+      </div>
+      <div class="review-actions">
+        <a class="button button-ghost" href="/">Back To Chat</a>
+        <button id="refreshSupportBankButton" class="button button-primary" type="button">Refresh</button>
+      </div>
+    </header>
+
+    <section class="surface-nav card" aria-label="Structured product resources">
+      <div class="surface-nav-copy">
+        <p class="eyebrow">Structured Resources</p>
+        <p class="surface-nav-text">Jump between the support bank, the rule definitions, the medication-list examples, and the review queue from one consistent navigation strip.</p>
+      </div>
+      <div class="surface-nav-links">
+        <a class="button button-ghost" href="/criteria">Suitability Criteria</a>
+        <a class="button button-ghost" href="/examples">Example Lists</a>
+        <a class="button button-ghost is-current" href="/support-bank" aria-current="page">Support Q&amp;A Bank</a>
+        <a class="button button-ghost" href="/review">Review Queue</a>
+      </div>
+    </section>
+
+    <section class="review-metrics">
+      <div class="metric-card card">
+        <span class="metric-label">Bank Status</span>
+        <strong id="supportBankStatus">-</strong>
+      </div>
+      <div class="metric-card card">
+        <span class="metric-label">Total Entries</span>
+        <strong id="supportBankTotal">0</strong>
+      </div>
+      <div class="metric-card card">
+        <span class="metric-label">Visible Entries</span>
+        <strong id="supportBankVisible">0</strong>
+      </div>
+    </section>
+
+    <section class="card criteria-card">
+      <div class="support-bank-toolbar">
+        <label class="visually-hidden" for="supportBankSearch">Search support bank</label>
+        <input id="supportBankSearch" class="support-bank-search" type="search" placeholder="Search common support questions, replies, or escalation triggers">
+        <label class="visually-hidden" for="supportBankCategory">Filter by category</label>
+        <select id="supportBankCategory" class="support-bank-select">
+          <option value="all">All categories</option>
+        </select>
+      </div>
+      <p id="supportBankSummary" class="criteria-copy"></p>
+    </section>
+
+    <section id="supportBankList" class="review-list"></section>
+  </div>
+
+  <script src="/support_bank.js" defer></script>
+</body>
+</html>

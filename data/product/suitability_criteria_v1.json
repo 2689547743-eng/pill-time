@@ -1,0 +1,69 @@
+{
+  "version": "v1",
+  "status": "draft",
+  "title": "PillTime Pouchable Medication Suitability Criteria",
+  "summary": "Draft criteria for deciding whether a medication is suitable for pouching, requires manual review, or is not suitable for pouching.",
+  "last_updated": "2026-04-03T00:00:00Z",
+  "definitions": [
+    {
+      "decision": "Suitable",
+      "description": "No blacklist rule matched and there is no known operational constraint preventing pouching in the current rule set.",
+      "what_this_means": "The medicine can proceed through the standard pouchability workflow unless a prescription-specific or operational exception is identified later."
+    },
+    {
+      "decision": "Requires Review",
+      "description": "A rule or pattern indicates the medication should be reviewed by an operational or pharmacy team before pouching.",
+      "what_this_means": "The medicine should not be automatically treated as pouchable. A human review is needed to confirm the final handling decision."
+    },
+    {
+      "decision": "Not Suitable",
+      "description": "A blacklist rule identifies the medication as incompatible with pouching or operationally excluded from pouching.",
+      "what_this_means": "The medicine should remain outside pouching and be handled in its original packaging or through an alternative process."
+    }
+  ],
+  "operational_constraints": [
+    {
+      "constraint": "Only source-backed blacklist logic should drive automated pouchability decisions.",
+      "why_it_exists": "This keeps decisions deterministic and auditable."
+    },
+    {
+      "constraint": "Patient-specific medication advice is out of scope for automatic pouchability decisions.",
+      "why_it_exists": "Clinical tailoring requires pharmacist or human review."
+    },
+    {
+      "constraint": "Prescription instructions must still be clear enough for safe operational fulfilment.",
+      "why_it_exists": "Even a technically pouchable medicine may still need manual handling if the prescription cadence or instructions are unsuitable."
+    },
+    {
+      "constraint": "Some medicines may be sent in original packaging even when most of a prescription can be pouched.",
+      "why_it_exists": "Operational exclusions can apply at the item level rather than the full prescription level."
+    }
+  ],
+  "decision_matrix": [
+    {
+      "decision": "Suitable",
+      "trigger": "No matching blacklist rule.",
+      "default_next_step": "Proceed with standard pouchability workflow."
+    },
+    {
+      "decision": "Requires Review",
+      "trigger": "A review-level rule or operational incompatibility signal is matched.",
+      "default_next_step": "Escalate to operational or pharmacy review before pouching."
+    },
+    {
+      "decision": "Not Suitable",
+      "trigger": "A not-suitable blacklist rule is matched.",
+      "default_next_step": "Do not pouch the item; keep it outside pouches and explain the matched rule."
+    }
+  ],
+  "source_summary": {
+    "primary_input": "inputs/source_materials/blacklist-consolidated-2026-02-23.xlsx",
+    "rule_snapshot": "data/processed/blacklist_rules_v20260307.jsonl",
+    "source_field_note": "Each structured blacklist rule preserves its source information in the `sources` field so downstream decisions remain traceable."
+  },
+  "notes": [
+    "This is a draft operational criteria set for local MVP use.",
+    "These criteria do not replace pharmacist judgement or compliance sign-off.",
+    "The website should present these definitions as operational guidance, not individualized medication advice."
+  ]
+}

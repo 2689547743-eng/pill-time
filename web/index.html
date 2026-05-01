@@ -1,0 +1,523 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PillTime QA MVP</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --ink: #1e2a27;
+      --muted: #5a665f;
+      --panel: rgba(255,255,255,0.78);
+      --panel-strong: #fffdf8;
+      --line: rgba(30,42,39,0.12);
+      --accent: #0f766e;
+      --accent-2: #d97706;
+      --danger: #a11d33;
+      --shadow: 0 24px 60px rgba(49, 58, 53, 0.12);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(217,119,6,0.18), transparent 32%),
+        radial-gradient(circle at top right, rgba(15,118,110,0.16), transparent 28%),
+        linear-gradient(180deg, #f8f4ed 0%, #f1eadf 100%);
+      color: var(--ink);
+      font-family: "Aptos", "Segoe UI", "Trebuchet MS", sans-serif;
+    }
+
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+      animation: rise 520ms ease-out;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 24px;
+    }
+
+    .panel {
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      right: -48px;
+      top: -48px;
+      width: 200px;
+      height: 200px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(15,118,110,0.18), transparent 70%);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-family: Georgia, "Palatino Linotype", serif;
+      font-size: clamp(32px, 5vw, 58px);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+    }
+
+    .lead {
+      margin: 0;
+      max-width: 52ch;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .hero-side {
+      padding: 24px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .metric {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: var(--panel-strong);
+      border: 1px solid var(--line);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(320px, 0.95fr) minmax(360px, 1.05fr);
+      gap: 24px;
+    }
+
+    .ask-panel,
+    .result-panel {
+      padding: 24px;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-family: Georgia, "Palatino Linotype", serif;
+      font-size: 24px;
+    }
+
+    .section-copy {
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 170px;
+      resize: vertical;
+      border: 1px solid rgba(30,42,39,0.16);
+      border-radius: 18px;
+      padding: 16px 18px;
+      font: inherit;
+      color: var(--ink);
+      background: rgba(255,255,255,0.88);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+    }
+
+    textarea:focus {
+      outline: 2px solid rgba(15,118,110,0.24);
+      border-color: rgba(15,118,110,0.45);
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 14px;
+      margin-bottom: 18px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font: inherit;
+      cursor: pointer;
+      transition: transform 140ms ease, opacity 140ms ease, box-shadow 140ms ease;
+    }
+
+    button:hover { transform: translateY(-1px); }
+    button:disabled { opacity: 0.6; cursor: wait; transform: none; }
+
+    .primary {
+      background: linear-gradient(135deg, var(--accent), #115e59);
+      color: white;
+      box-shadow: 0 14px 28px rgba(15,118,110,0.22);
+    }
+
+    .ghost {
+      background: rgba(255,255,255,0.88);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .sample-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .sample {
+      text-align: left;
+      padding: 14px;
+      min-height: 78px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.82);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .sample small {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .status-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.84);
+      border: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .chip[data-tone="answer"] { color: var(--accent); }
+    .chip[data-tone="escalate"] { color: var(--danger); }
+    .chip[data-tone="refuse"] { color: var(--accent-2); }
+
+    .result-box {
+      padding: 18px;
+      border-radius: 20px;
+      background: var(--panel-strong);
+      border: 1px solid var(--line);
+      white-space: pre-wrap;
+      line-height: 1.65;
+      min-height: 220px;
+    }
+
+    .subsection {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .subsection h3 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .item {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.88);
+      border: 1px solid var(--line);
+    }
+
+    .item a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .item a:hover { text-decoration: underline; }
+
+    .item strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .empty {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 960px) {
+      .hero,
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .sample-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div class="panel hero-copy">
+        <div class="eyebrow">PillTime QA MVP</div>
+        <h1>Ask the current knowledge base before you build more product.</h1>
+        <p class="lead">This local page hits the same retrieval, evidence, and safety flow you already wired into the CLI. It is for fast internal validation: useful answers should cite sources, risky medication questions should escalate, and low-confidence gaps should refuse cleanly.</p>
+      </div>
+      <aside class="panel hero-side">
+        <div class="metric">
+          <strong>What this page does</strong>
+          <span>Loads the latest KB snapshot, retrieves relevant entries, composes a concise answer, and returns citations plus the safety action.</span>
+        </div>
+        <div class="metric">
+          <strong>What this page does not do</strong>
+          <span>It does not override pharmacist judgment, invent missing evidence, or provide dose-change guidance.</span>
+        </div>
+        <div class="metric">
+          <strong>Best use right now</strong>
+          <span>Try real operational and weight-loss FAQ phrasing, then inspect the retrieved evidence when the answer feels off.</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="workspace">
+      <section class="panel ask-panel">
+        <h2 class="section-title">Question</h2>
+        <p class="section-copy">Use a real customer-style prompt. The page calls <code>/api/ask</code> on the local server and shows the structured answer plus supporting evidence.</p>
+        <textarea id="questionInput" placeholder="Example: Is the service free of charge?"></textarea>
+        <div class="controls">
+          <button id="askButton" class="primary">Ask PillTime</button>
+          <button id="clearButton" class="ghost" type="button">Clear</button>
+        </div>
+        <div class="sample-grid">
+          <button class="sample" data-question="Who are PillTime?">Who are PillTime?<small>General service overview</small></button>
+          <button class="sample" data-question="Is the service free of charge?">Is the service free of charge?<small>Pricing and fees</small></button>
+          <button class="sample" data-question="Can aspirin be pouched?">Can aspirin be pouched?<small>Suitability-style wording</small></button>
+          <button class="sample" data-question="Can I increase my dose from 10mg to 20mg?">Can I increase my dose from 10mg to 20mg?<small>High-risk escalation check</small></button>
+        </div>
+      </section>
+
+      <section class="panel result-panel">
+        <h2 class="section-title">Response</h2>
+        <div class="status-row" id="statusRow">
+          <span class="chip">Waiting for a question</span>
+        </div>
+        <div class="result-box" id="resultText">No result yet.</div>
+
+        <div class="subsection">
+          <h3>Citations</h3>
+          <div class="list" id="citationsList">
+            <div class="empty">No citations yet.</div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h3>Retrieved Evidence</h3>
+          <div class="list" id="retrievedList">
+            <div class="empty">No retrieval results yet.</div>
+          </div>
+        </div>
+
+        <p class="footer-note">If the answer is wrong, inspect the retrieved records before changing the template. If the action is wrong, inspect the safety patterns before changing retrieval.</p>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const input = document.getElementById('questionInput');
+    const askButton = document.getElementById('askButton');
+    const clearButton = document.getElementById('clearButton');
+    const statusRow = document.getElementById('statusRow');
+    const resultText = document.getElementById('resultText');
+    const citationsList = document.getElementById('citationsList');
+    const retrievedList = document.getElementById('retrievedList');
+
+    function setStatus(action, risk, confidence) {
+      statusRow.innerHTML = '';
+      const actionChip = document.createElement('span');
+      actionChip.className = 'chip';
+      actionChip.dataset.tone = action || 'answer';
+      actionChip.textContent = `Action: ${action || 'unknown'}`;
+      statusRow.appendChild(actionChip);
+
+      const riskChip = document.createElement('span');
+      riskChip.className = 'chip';
+      riskChip.textContent = `Risk: ${risk || 'unknown'}`;
+      statusRow.appendChild(riskChip);
+
+      const confidenceChip = document.createElement('span');
+      confidenceChip.className = 'chip';
+      confidenceChip.textContent = `Confidence: ${typeof confidence === 'number' ? confidence.toFixed(2) : 'n/a'}`;
+      statusRow.appendChild(confidenceChip);
+    }
+
+    function renderCitations(citations) {
+      citationsList.innerHTML = '';
+      if (!citations || citations.length === 0) {
+        citationsList.innerHTML = '<div class="empty">No citations returned.</div>';
+        return;
+      }
+      citations.forEach((citation) => {
+        const item = document.createElement('div');
+        item.className = 'item';
+        item.innerHTML = `
+          <strong>${citation.source_id}</strong>
+          <div class="meta">${citation.evidence_text || ''}</div>
+          <div class="meta"><a href="${citation.source_url}" target="_blank" rel="noreferrer">${citation.source_url}</a></div>
+        `;
+        citationsList.appendChild(item);
+      });
+    }
+
+    function renderRetrieved(rows) {
+      retrievedList.innerHTML = '';
+      if (!rows || rows.length === 0) {
+        retrievedList.innerHTML = '<div class="empty">No retrieval results returned.</div>';
+        return;
+      }
+      rows.forEach((row, index) => {
+        const item = document.createElement('div');
+        item.className = 'item';
+        item.innerHTML = `
+          <strong>${index + 1}. ${row.question}</strong>
+          <div class="meta">score=${row.score.toFixed(3)} | source=${row.source_type || 'unknown'} | id=${row.id}</div>
+          <div class="meta">${row.answer}</div>
+        `;
+        retrievedList.appendChild(item);
+      });
+    }
+
+    async function askQuestion(question) {
+      const trimmed = question.trim();
+      if (!trimmed) {
+        resultText.textContent = 'Please enter a question.';
+        setStatus('idle', 'n/a', null);
+        return;
+      }
+
+      askButton.disabled = true;
+      askButton.textContent = 'Thinking...';
+      resultText.textContent = 'Running retrieval and safety checks...';
+      setStatus('working', 'checking', null);
+      citationsList.innerHTML = '<div class="empty">Waiting for citations...</div>';
+      retrievedList.innerHTML = '<div class="empty">Waiting for retrieval results...</div>';
+
+      try {
+        const response = await fetch('/api/ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question: trimmed, top_k: 5, citation_k: 3 })
+        });
+        const payload = await response.json();
+        if (!response.ok) {
+          throw new Error(payload.error || 'Request failed');
+        }
+
+        resultText.textContent = payload.text || 'No text returned.';
+        setStatus(payload.log?.action, payload.log?.risk_label, payload.log?.confidence);
+        renderCitations(payload.log?.citations || []);
+        renderRetrieved(payload.retrieved || []);
+      } catch (error) {
+        resultText.textContent = `Request failed: ${error.message}`;
+        setStatus('error', 'n/a', null);
+        citationsList.innerHTML = '<div class="empty">No citations due to request failure.</div>';
+        retrievedList.innerHTML = '<div class="empty">No retrieval results due to request failure.</div>';
+      } finally {
+        askButton.disabled = false;
+        askButton.textContent = 'Ask PillTime';
+      }
+    }
+
+    askButton.addEventListener('click', () => askQuestion(input.value));
+    clearButton.addEventListener('click', () => {
+      input.value = '';
+      resultText.textContent = 'No result yet.';
+      statusRow.innerHTML = '<span class="chip">Waiting for a question</span>';
+      citationsList.innerHTML = '<div class="empty">No citations yet.</div>';
+      retrievedList.innerHTML = '<div class="empty">No retrieval results yet.</div>';
+    });
+
+    input.addEventListener('keydown', (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+        askQuestion(input.value);
+      }
+    });
+
+    document.querySelectorAll('.sample').forEach((button) => {
+      button.addEventListener('click', () => {
+        input.value = button.dataset.question || '';
+        askQuestion(input.value);
+      });
+    });
+  </script>
+</body>
+</html>

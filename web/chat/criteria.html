@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PillTime Suitability Criteria</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="review-page">
+  <div class="review-shell">
+    <header class="review-header card">
+      <div>
+        <p class="eyebrow">Stage 1 Criteria Pack</p>
+        <h1>Suitability Criteria</h1>
+        <p class="review-copy">This page defines the draft pouchability criteria for <strong>Suitable</strong>, <strong>Requires Review</strong>, and <strong>Not Suitable</strong>, together with the operational constraints and source traceability behind the rule engine.</p>
+      </div>
+      <div class="review-actions">
+        <a class="button button-ghost" href="/">Back To Chat</a>
+        <button id="refreshCriteriaButton" class="button button-primary" type="button">Refresh</button>
+      </div>
+    </header>
+
+    <section class="surface-nav card" aria-label="Structured product resources">
+      <div class="surface-nav-copy">
+        <p class="eyebrow">Structured Resources</p>
+        <p class="surface-nav-text">Move between the draft criteria, example lists, support bank, and internal review surfaces without returning to the chat flow.</p>
+      </div>
+      <div class="surface-nav-links">
+        <a class="button button-ghost is-current" href="/criteria" aria-current="page">Suitability Criteria</a>
+        <a class="button button-ghost" href="/examples">Example Lists</a>
+        <a class="button button-ghost" href="/support-bank">Support Q&amp;A Bank</a>
+        <a class="button button-ghost" href="/review">Review Queue</a>
+      </div>
+    </section>
+
+    <section class="review-metrics">
+      <div class="metric-card card">
+        <span class="metric-label">Criteria Status</span>
+        <strong id="criteriaStatus">-</strong>
+      </div>
+      <div class="metric-card card">
+        <span class="metric-label">Definitions</span>
+        <strong id="criteriaDefinitions">0</strong>
+      </div>
+      <div class="metric-card card">
+        <span class="metric-label">Operational Constraints</span>
+        <strong id="criteriaConstraints">0</strong>
+      </div>
+    </section>
+
+    <section class="criteria-grid">
+      <article class="card criteria-card">
+        <div id="criteriaIntro" class="criteria-copy"></div>
+      </article>
+
+      <article class="card criteria-card">
+        <h2>Quick Suitability Check</h2>
+        <p class="criteria-copy">Enter one medicine per line to run the existing deterministic suitability engine.</p>
+        <form id="criteriaForm" class="criteria-form">
+          <label class="visually-hidden" for="criteriaMedicationInput">Medication list</label>
+          <textarea id="criteriaMedicationInput" placeholder="Example:&#10;A1-Cal D3 500mg/400unit chewable tablets&#10;Amoxicillin 500mg capsules generic"></textarea>
+          <div class="composer-actions">
+            <button id="criteriaRunButton" class="button button-primary" type="submit">Run Check</button>
+          </div>
+        </form>
+        <div id="criteriaResult" class="criteria-result"></div>
+      </article>
+    </section>
+
+    <section class="criteria-grid">
+      <article class="card criteria-card">
+        <h2>Decision Definitions</h2>
+        <div id="criteriaDefinitionsList" class="criteria-list"></div>
+      </article>
+
+      <article class="card criteria-card">
+        <h2>Operational Constraints</h2>
+        <div id="criteriaConstraintsList" class="criteria-list"></div>
+      </article>
+    </section>
+
+    <section class="criteria-grid criteria-grid-single">
+      <article class="card criteria-card">
+        <h2>Decision Matrix</h2>
+        <div id="criteriaMatrix" class="criteria-list"></div>
+      </article>
+    </section>
+
+    <section class="criteria-grid criteria-grid-single">
+      <article class="card criteria-card">
+        <h2>Source Traceability</h2>
+        <div id="criteriaSources" class="criteria-list"></div>
+      </article>
+    </section>
+  </div>
+
+  <script src="/criteria.js" defer></script>
+</body>
+</html>
